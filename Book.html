@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BookVerse - Online Book Store</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f8f5f0;
+      color: #222;
+    }
+
+    header {
+      background: linear-gradient(90deg, #4b2e2e, #8b5e3c);
+      color: white;
+      padding: 18px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    header h1 {
+      font-size: 28px;
+      letter-spacing: 1px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #ffd700;
+    }
+
+    .hero {
+      height: 90vh;
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+      url('https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      padding: 20px;
+    }
+
+    .hero-content h2 {
+      font-size: 52px;
+      margin-bottom: 15px;
+    }
+
+    .hero-content p {
+      font-size: 20px;
+      max-width: 700px;
+      margin: auto;
+      margin-bottom: 25px;
+      line-height: 1.6;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #ffd700;
+      color: #222;
+      padding: 12px 28px;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 30px;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: white;
+      transform: scale(1.05);
+    }
+
+    section {
+      padding: 70px 8%;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 36px;
+      margin-bottom: 40px;
+      color: #4b2e2e;
+    }
+
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+    }
+
+    .category-box {
+      background: white;
+      padding: 30px 20px;
+      text-align: center;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      transition: 0.3s;
+    }
+
+    .category-box:hover {
+      transform: translateY(-8px);
+      background: #fff8dc;
+    }
+
+    .category-box h3 {
+      color: #8b5e3c;
+      margin-bottom: 10px;
+    }
+
+    .books {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 25px;
+    }
+
+    .book-card {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 18px rgba(0,0,0,0.1);
+      transition: 0.3s;
+    }
+
+    .book-card:hover {
+      transform: translateY(-10px);
+    }
+
+    .book-card img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+    }
+
+    .book-info {
+      padding: 20px;
+      text-align: center;
+    }
+
+    .book-info h3 {
+      margin-bottom: 10px;
+      color: #4b2e2e;
+    }
+
+    .book-info p {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
+    .price {
+      font-size: 20px;
+      font-weight: bold;
+      color: #8b5e3c;
+      margin-bottom: 15px;
+      display: block;
+    }
+
+    .offer {
+      background: linear-gradient(90deg, #8b5e3c, #4b2e2e);
+      color: white;
+      text-align: center;
+      border-radius: 20px;
+      padding: 50px 30px;
+    }
+
+    .offer h2 {
+      font-size: 40px;
+      margin-bottom: 15px;
+    }
+
+    .offer p {
+      font-size: 18px;
+      margin-bottom: 20px;
+    }
+
+    .about, .contact {
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    }
+
+    .about p, .contact p {
+      font-size: 17px;
+      line-height: 1.8;
+      color: #444;
+      text-align: center;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .contact-form {
+      max-width: 700px;
+      margin: 30px auto 0;
+      display: grid;
+      gap: 15px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      outline: none;
+      font-size: 16px;
+    }
+
+    .contact-form button {
+      background: #4b2e2e;
+      color: white;
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .contact-form button:hover {
+      background: #8b5e3c;
+    }
+
+    footer {
+      background: #2e1b1b;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+
+    footer p {
+      font-size: 15px;
+      letter-spacing: 0.5px;
+    }
+
+    @media (max-width: 768px) {
+      .hero-content h2 {
+        font-size: 36px;
+      }
+
+      .hero-content p {
+        font-size: 16px;
+      }
+
+      header {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      nav a {
+        margin: 0 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>📚 BookVerse</h1>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#categories">Categories</a>
+      <a href="#books">Books</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h2>Discover Your Next Favorite Book</h2>
+      <p>
+        Explore a world of stories, knowledge, and imagination at BookVerse.
+        Find bestsellers, classics, educational books, and much more in one place.
+      </p>
+      <a href="#books" class="btn">Shop Now</a>
+    </div>
+  </section>
+
+  <section id="categories">
+    <h2 class="section-title">Book Categories</h2>
+    <div class="categories">
+      <div class="category-box">
+        <h3>Fiction</h3>
+        <p>Exciting novels and storytelling books.</p>
+      </div>
+      <div class="category-box">
+        <h3>Education</h3>
+        <p>Textbooks, guides, and learning material.</p>
+      </div>
+      <div class="category-box">
+        <h3>Comics</h3>
+        <p>Fun and colorful comic collections.</p>
+      </div>
+      <div class="category-box">
+        <h3>Biography</h3>
+        <p>Inspirational life stories of great people.</p>
+      </div>
+      <div class="category-box">
+        <h3>Self Help</h3>
+        <p>Improve your life with motivating books.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="books">
+    <h2 class="section-title">Featured Books</h2>
+    <div class="books">
+      <div class="book-card">
+        <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=800&q=80" alt="Book 1">
+        <div class="book-info">
+          <h3>The Silent Reader</h3>
+          <p>A gripping fiction novel full of mystery and adventure.</p>
+          <span class="price">₹299</span>
+          <a href="#" class="btn">Buy Now</a>
+        </div>
+      </div>
+
+      <div class="book-card">
+        <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=800&q=80" alt="Book 2">
+        <div class="book-info">
+          <h3>Master Your Mind</h3>
+          <p>A self-help book to improve focus, discipline, and confidence.</p>
+          <span class="price">₹399</span>
+          <a href="#" class="btn">Buy Now</a>
+        </div>
+      </div>
+
+      <div class="book-card">
+        <img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=800&q=80" alt="Book 3">
+        <div class="book-info">
+          <h3>History of Legends</h3>
+          <p>An educational book packed with knowledge from the past.</p>
+          <span class="price">₹350</span>
+          <a href="#" class="btn">Buy Now</a>
+        </div>
+      </div>
+
+      <div class="book-card">
+        <img src="https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=800&q=80" alt="Book 4">
+        <div class="book-info">
+          <h3>Comic World</h3>
+          <p>A vibrant comic collection loved by kids and adults alike.</p>
+          <span class="price">₹249</span>
+          <a href="#" class="btn">Buy Now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="offer">
+      <h2>Special Offer</h2>
+      <p>Get up to 40% off on selected books this week only!</p>
+      <a href="#books" class="btn">Grab Deal</a>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2 class="section-title">About Us</h2>
+    <div class="about">
+      <p>
+        BookVerse is an online bookstore created for book lovers. Our mission is to connect readers
+        with the best books from every category. Whether you love fiction, learning, comics, or
+        motivational books, we bring the best collection with affordable prices and a beautiful shopping experience.
+      </p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2 class="section-title">Contact Us</h2>
+    <div class="contact">
+      <p>Have questions or want to order your favorite books? Send us a message.</p>
+      <form class="contact-form">
+        <input type="text" placeholder="Enter your name" required>
+        <input type="email" placeholder="Enter your email" required>
+        <textarea rows="5" placeholder="Enter your message" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 BookVerse | Designed with ❤️ using HTML & CSS</p>
+  </footer>
+
+</body>
+</html>
